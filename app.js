@@ -144,19 +144,35 @@ const loop = $('.hero video');
 if (loop && matchMedia('(prefers-reduced-motion:reduce)').matches) { loop.removeAttribute('autoplay'); loop.pause(); }
 
 // Offers preselect the form
-document.querySelectorAll('[data-offer]').forEach((a) => a.addEventListener('click', () => { $('#type').value = a.dataset.offer; }));
+document.querySelectorAll('[data-offer]').forEach((a) => a.addEventListener('click', () => { $('#type').value = a.dataset.offer; updateLinks(); }));
 
-// Contact form: opens WhatsApp or email with the brief filled in
+// Contact form. The buttons are real links that are kept up to date as the
+// visitor types, so no browser can block them. Computers open Gmail in a new
+// tab, because a mailto link does nothing where no mail app is set up.
 const form = $('#brief');
-form?.addEventListener('submit', (e) => {
-  e.preventDefault();
+const onPhone = matchMedia('(pointer:coarse)').matches;
+const gmail = (subject, body) => `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+const newTab = (a, href) => { a.href = href; a.target = '_blank'; a.rel = 'noopener'; };
+let message = '';
+function updateLinks() {
   const d = new FormData(form);
-  const msg = `Hi Israel, I'm ${d.get('name')}.\nI need: ${d.get('type')}\n\n${d.get('msg')}`;
-  if (e.submitter?.value === 'email') location.href = `mailto:${EMAIL}?subject=${encodeURIComponent('Project: ' + d.get('type'))}&body=${encodeURIComponent(msg)}`;
-  else window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
-});
-$('#copy')?.addEventListener('click', async (e) => {
-  try { await navigator.clipboard.writeText(EMAIL); e.target.textContent = 'Email copied'; }
-  catch { e.target.textContent = EMAIL; }
-  setTimeout(() => { e.target.textContent = 'Copy email address'; }, 2500);
-});
+  const name = d.get('name').trim(), msg = d.get('msg').trim(), subject = 'Project: ' + d.get('type');
+  message = `Hi Israel${name ? `, I'm ${name}` : ''}.\nI need: ${d.get('type')}${msg ? '\n\n' + msg : ''}`;
+  const mailto = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
+  $('#send-wa').href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}`;
+  $('#mail-app').href = mailto;
+  if (onPhone) $('#send-mail').href = mailto; else newTab($('#send-mail'), gmail(subject, message));
+}
+form.addEventListener('input', updateLinks);
+form.addEventListener('submit', (e) => { e.preventDefault(); $('#send-wa').click(); });
+if (!onPhone) newTab($('#mail-link'), gmail('Project enquiry', ''));
+updateLinks();
+
+async function copy(button, text) {
+  const label = button.textContent;
+  try { await navigator.clipboard.writeText(text); button.textContent = 'Copied'; }
+  catch { prompt('Copy this:', text); }
+  setTimeout(() => { button.textContent = label; }, 2500);
+}
+$('#copy').addEventListener('click', (e) => copy(e.target, EMAIL));
+$('#copy-msg').addEventListener('click', (e) => copy(e.target, message));

@@ -58,12 +58,13 @@
 <section id="about"><div class="about"><img src="assets/posters/israel.jpg" alt="Portrait of Israel Ekpenyong" loading="lazy" width="720" height="1260">
 <div><h2>Hi, I'm Israel.</h2><p>I'm an AI filmmaker and editor in Chișinău, Moldova, working remotely with anyone, anywhere.</p><p>Generative video fails when every shot looks like a screensaver. I treat AI clips as raw dailies: I cut on action, match grain and color, and build the emotion in the sound mix.</p><p>I generate in Kling, Runway, Veo, Midjourney and Firefly, and finish in DaVinci Resolve.</p></div></div></section>
 
-<section id="contact"><div class="contact"><div><h2>Tell me about your film.</h2><p>A few lines are enough. Your message opens in WhatsApp or your email app, ready to send.</p>
-<div class="links"><a href="https://wa.me/37360241402" target="_blank" rel="noopener">WhatsApp +373 60 241 402</a><a href="mailto:learsiando@gmail.com">learsiando@gmail.com</a><button type="button" id="copy">Copy email address</button></div></div>
-<form id="brief"><label>Your name<input name="name" autocomplete="name" required></label>
+<section id="contact"><div class="contact"><div><h2>Tell me about your film.</h2><p>A few lines are enough. Your message opens in WhatsApp or email, ready to send.</p>
+<div class="links"><a href="https://wa.me/37360241402" target="_blank" rel="noopener">WhatsApp +373 60 241 402</a><a id="mail-link" href="mailto:learsiando@gmail.com">learsiando@gmail.com</a><button type="button" id="copy">Copy email address</button></div></div>
+<form id="brief"><label>Your name<input name="name" autocomplete="name"></label>
 <label>What do you need?<select name="type" id="type"><option>AI video ad</option><option>Drama series or film</option><option>Shorts for a channel</option><option>Editing or post-production</option><option>Something else</option></select></label>
-<label>About the project<textarea name="msg" required placeholder="What it's for, where it will run, and when you need it"></textarea></label>
-<div class="row"><button class="btn main" value="whatsapp">Send on WhatsApp</button><button class="btn" value="email">Send by email</button></div></form></div></section>
+<label>About the project<textarea name="msg" placeholder="What it's for, where it will run, and when you need it"></textarea></label>
+<div class="row"><a class="btn main" id="send-wa" href="https://wa.me/37360241402" target="_blank" rel="noopener">Send on WhatsApp</a><a class="btn" id="send-mail" href="mailto:learsiando@gmail.com">Send by email</a></div>
+<p class="help">Nothing opened? <button class="lk" type="button" id="copy-msg">Copy your message</button> and send it to learsiando@gmail.com, or <a id="mail-app" href="mailto:learsiando@gmail.com">use your mail app</a>.</p></form></div></section>
 </main>
 <footer><span>© 2026 Israel Ekpenyong. Chișinău, Moldova.</span>
 <nav aria-label="Channels"><a href="https://www.youtube.com/@IZYAISTUDIO" target="_blank" rel="noopener">Izzy AI Studio</a><a href="https://www.youtube.com/@EnochianLore" target="_blank" rel="noopener">Enochian Lore</a><a href="https://www.youtube.com/@Therollingchassis" target="_blank" rel="noopener">The Rolling Chassis</a><a href="https://www.instagram.com/izzy_ai_studio/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/IzzyAIStudio/" target="_blank" rel="noopener">Facebook</a><a href="https://www.tiktok.com/@enochian.lore" target="_blank" rel="noopener">TikTok</a></nav></footer>
