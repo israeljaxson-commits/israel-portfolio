@@ -63,7 +63,7 @@ document.addEventListener('click', (e) => {
   document.body.style.overflow = 'hidden';
 });
 dlg.addEventListener('click', (e) => { if (e.target === dlg || e.target.closest('[data-close]')) dlg.close(); });
-dlg.addEventListener('close', () => { $('.stage', dlg).innerHTML = ''; document.body.style.overflow = ''; });
+dlg.addEventListener('close', () => { if (dlg.open) return; $('.stage', dlg).innerHTML = ''; document.body.style.overflow = ''; });
 
 // Respect reduced motion in the hero loop
 const loop = $('.screen video');
