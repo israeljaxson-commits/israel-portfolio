@@ -1,6 +1,7 @@
 // ---------------------------------------------------------------
 // YOUR FILMS. Edit text here. "file" is the name in assets/web and
-// assets/posters. "yt" is a YouTube video ID, and
+// assets/posters. "ig" and "fb" are the IDs in an Instagram or Facebook
+// reel link. "yt" is a YouTube video ID, and
 // "still" (1, 2 or 3) picks a frame of it as the picture. Without "still"
 // the video's own thumbnail is used.
 // ---------------------------------------------------------------
@@ -11,13 +12,23 @@ const FILMS = {
   choir: { title: 'The Choir', meta: '9:28', yt: '6fUWV7GXMHU', wide: true, text: 'He thinks he is saving humanity. He is the weapon.' },
   descent: { title: 'One Descent', meta: '3:03', yt: 'JnuevVPHEyQ', wide: true, text: 'She wakes up 40 years early, and someone is hunting her.' },
 
-  // Vertical dramas
+  // The Plus-One, Instagram series
+  plus1: { title: 'Episode 1, The Lobster', meta: '30.8K views', ig: 'Dgm1-JqSWbF', file: 'plus-1', text: 'The Plus-One, a vertical mini-series about a wife, a husband and the woman he brought to dinner.' },
+  plus2: { title: 'Episode 2, The Emerald Necklace', meta: '93.3K views', ig: 'DgphfO1P0kO', file: 'plus-2', text: 'The Plus-One, a vertical mini-series about a wife, a husband and the woman he brought to dinner.' },
+  plus3: { title: 'Episode 3, The Takeover', meta: '68.8K views', ig: 'DgsGzXsP5d4', file: 'plus-3', text: 'The Plus-One, a vertical mini-series about a wife, a husband and the woman he brought to dinner.' },
+  plus4: { title: 'Episode 4, The Envelope', meta: '108K views', ig: 'DgurF_AvvfP', file: 'plus-4', text: 'The Plus-One, a vertical mini-series about a wife, a husband and the woman he brought to dinner.' },
+  plus5: { title: 'Episode 5, The Aftermath', meta: '23.3K views', ig: 'DgxPgq5S9FS', file: 'plus-5', text: 'The Plus-One, a vertical mini-series about a wife, a husband and the woman he brought to dinner.' },
+  plus6: { title: 'Episode 6, Declined', meta: '7K views', ig: 'Dg2YcZESDTX', file: 'plus-6', text: 'The Plus-One, a vertical mini-series about a wife, a husband and the woman he brought to dinner.' },
+  plus7: { title: 'Episode 7, The Fall Guy', meta: '4.9K views', ig: 'Dg7jDycvaoT', file: 'plus-7', text: 'The Plus-One, a vertical mini-series about a wife, a husband and the woman he brought to dinner.' },
+  plus8: { title: 'Episode 8, The Alliance', meta: '1.8K views', ig: 'Dg-Hw72vhPB', file: 'plus-8', text: 'The Plus-One, a vertical mini-series about a wife, a husband and the woman he brought to dinner.' },
+
+  // More dramas
+  speech: { title: 'The dinner table speech', meta: '63.2K views', ig: 'DgXf2skD9ck', file: 'speech', text: 'Who brings a whole speech to someone else\'s dinner table?' },
+  wrong: { title: 'The wrong man', meta: '11.8K views', ig: 'Dgkt4P9ySan', file: 'wrong-man', text: 'Her dirty cop pulled the trigger on the wrong man.' },
+  diamonds: { title: 'His mother\'s diamonds', meta: '6.5K views', ig: 'DgfGJd8S5IR', file: 'diamonds', text: 'She wore his mother\'s diamonds while his daughter was locked in the dark.' },
   fall1: { title: 'The Fall, part one', meta: '1:33', file: 'the-fall-1', text: 'An angel is cast out, and the first person to find him is a child.' },
   fall2: { title: 'The Fall, part two', meta: '2:01', file: 'the-fall-2', text: 'Hunted by giants, he shields the girl and finds out what he has left.' },
   angel: { title: 'Angel vs Satan', meta: '0:15', file: 'angel-vs-satan', text: 'Two winged figures, one body between them, and a burning sword.' },
-  hid: { title: 'Hidden for 12,000 years', meta: '1.1K views', yt: 'KhxlXsQXxeg', still: 1, text: 'They stayed hidden until Earth was targeted. A vertical cut from the world of Solaris.' },
-  monolith: { title: 'The monolith', meta: 'Short', yt: 'WVCRqT4sx8M', still: 3, text: 'He touches an ancient monolith and wakes a forgotten power.' },
-  nomad: { title: 'The desert nomad', meta: 'Short', yt: 'qqPOB7HDbI4', still: 3, text: 'They thought he was just a desert nomad.' },
 
   // Enochian Lore
   beg: { title: 'The angel who begged a mortal', meta: 'Short, 10K views', yt: 'iQbIx_TgmtM', still: 3, text: 'Why did an angel beg a mortal to let go? The most watched Short on Enochian Lore.' },
@@ -40,12 +51,13 @@ const FILMS = {
   fan: { title: 'Banned after one race', meta: '2.1K views', yt: 'Bjlc_w_d3hQ', still: 1, text: 'The F1 car that was banned after a single race.' },
   six: { title: 'The six-wheeled F1 car', meta: '2K views', yt: 'puPlp9fvKTg', still: 2, text: 'The six-wheeled F1 car that actually won.' },
 
-  // Fashion spots
-  grwm: { title: 'The sunset dress', meta: '0:20', file: 'grwm', spec: true, text: 'Get ready with me, from first brush stroke to finished look.' },
-  jet: { title: 'Golden hour arrival', meta: '0:11', file: 'jet', spec: true, text: 'A gold dress, a private jet and low sun, with the same character from runway to cabin.' },
-  street: { title: 'City blazer', meta: '0:14', file: 'street', spec: true, text: 'A cream blazer across a city block, cut as a social post.' },
-  classic: { title: 'The classic', meta: '0:10', file: 'classic', spec: true, text: 'A silk dress beside a vintage saloon, in one continuous move.' },
-  knitwear: { title: 'Grey knit', meta: '0:08', file: 'knitwear', spec: true, text: 'A relaxed knitwear portrait in natural window light.' },
+  // AI ads
+  potato: { title: 'A luxury ad for a potato', meta: '0:14', fb: '1897765028069759', file: 'potato', text: 'A potato, a limousine and a red carpet. No photoshoot and no film crew.' },
+  noloc: { title: 'No studio, no model, no location', meta: '0:18', fb: '2740780919711014', file: 'no-location', text: 'Perfume, cars, food, beauty and fashion in one 18-second ad.' },
+  cleaning: { title: 'Specialist cleaning commercial', meta: '0:10', fb: '1604055661777212', file: 'cleaning', text: 'A high-end commercial for a small-business service, with no cameras and no studio.' },
+  grwm: { title: 'The sunset dress', meta: '0:20', file: 'grwm', text: 'Get ready with me, from first brush stroke to finished look.' },
+  jet: { title: 'Golden hour arrival', meta: '0:11', file: 'jet', text: 'A gold dress, a private jet and low sun, with the same character from runway to cabin.' },
+  street: { title: 'City blazer', meta: '0:14', file: 'street', text: 'A cream blazer across a city block, cut as a social post.' },
 
   reel: { title: 'Reel', meta: '0:29', file: 'reel', wide: true, text: 'Drama, fashion and action, written, generated, cut and graded by Israel Ekpenyong.' }
 };
@@ -61,8 +73,8 @@ document.querySelectorAll('.tile[data-film]').forEach((t) => {
   const f = FILMS[t.dataset.film];
   t.type = 'button';
   t.innerHTML = `<span class="pic"><img src="${poster(f)}" alt="" loading="lazy" onerror="this.remove()">` +
-    (f.file ? `<video src="assets/web/${f.file}.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>` : '') +
-    `</span><span class="cap"><b>${esc(f.title)}</b><span>${t.closest('.big') ? esc(f.text) + ' ' : ''}${esc(f.meta)}${f.spec ? ', spec' : ''}</span></span>`;
+    (f.file && !f.ig && !f.fb ? `<video src="assets/web/${f.file}.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>` : '') +
+    `</span><span class="cap"><b>${esc(f.title)}</b><span>${t.closest('.big') ? esc(f.text) + ' ' : ''}${esc(f.meta)}</span></span>`;
   const v = $('video', t);
   if (v && matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches) {
     t.addEventListener('pointerenter', () => v.play().then(() => t.classList.add('on')).catch(() => {}));
@@ -77,11 +89,14 @@ document.addEventListener('click', (e) => {
   if (!b) return;
   const f = FILMS[b.dataset.film];
   dlg.classList.toggle('v', !f.wide);
-  $('.stage', dlg).innerHTML = f.yt
+  const link = f.ig ? ['Instagram', `https://www.instagram.com/reel/${f.ig}/`] : f.fb ? ['Facebook', `https://www.facebook.com/reel/${f.fb}/`] : f.yt ? ['YouTube', `https://www.youtube.com/watch?v=${f.yt}`] : null;
+  $('.stage', dlg).innerHTML = f.ig || f.fb
+    ? `<iframe src="${f.ig ? link[1] + 'embed/' : 'https://www.facebook.com/plugins/video.php?show_text=false&width=394&height=700&href=' + encodeURIComponent(link[1])}" title="${esc(f.title)}" allow="autoplay; encrypted-media; picture-in-picture; web-share; fullscreen" allowfullscreen></iframe>`
+    : f.yt
     ? `<iframe src="https://www.youtube-nocookie.com/embed/${f.yt}?autoplay=1&rel=0&playsinline=1" title="${esc(f.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`
     : `<video src="assets/web/${f.file}.mp4" poster="${poster(f)}" controls autoplay playsinline></video>`;
-  $('.info', dlg).innerHTML = `<h3 id="ptitle">${esc(f.title)}</h3><p>${esc(f.meta)}${f.spec ? '. Self-initiated spec work' : ''}</p><p>${esc(f.text)}</p>` +
-    (f.yt ? `<a class="btn" href="https://www.youtube.com/watch?v=${f.yt}" target="_blank" rel="noopener">Watch on YouTube</a>` : `<a class="btn main" data-close href="#contact">Start a project</a>`);
+  $('.info', dlg).innerHTML = `<h3 id="ptitle">${esc(f.title)}</h3><p>${esc(f.meta)}</p><p>${esc(f.text)}</p>` +
+    (link ? `<a class="btn" href="${link[1]}" target="_blank" rel="noopener">Open on ${link[0]}</a>` : `<a class="btn main" data-close href="#contact">Start a project</a>`);
   dlg.showModal();
   document.body.style.overflow = 'hidden';
 });
