@@ -22,7 +22,7 @@ const FILMS = {
   // Enochian Lore
   beg: { title: 'The angel who begged a mortal', meta: 'Short, 10K views', yt: 'iQbIx_TgmtM', still: 3, text: 'Why did an angel beg a mortal to let go? The most watched Short on Enochian Lore.' },
   enoch: { title: 'Enoch, the Movie', meta: '13:18', yt: 'Dpl4I5Zn6Hw', wide: true, text: 'The prophet who saw heaven.' },
-  fallen: { title: 'Fallen Angels, the Movie', meta: '9:08', yt: 'B9FLhbWjeAM', wide: true, text: 'The 200 Watchers of Mount Hermon.' },
+  fallen: { title: 'Watchers, the Movie', meta: '9:08', yt: 'B9FLhbWjeAM', wide: true, text: 'The 200 fallen angels of Mount Hermon.' },
   methuselah: { title: 'Methuselah', meta: '14:26', yt: '6qpvCPzhy4M', wide: true, text: 'While he lived, the flood could not come.' },
   nephilim: { title: 'Nephilim, the Movie', meta: '4:32', yt: 'Nn_aKkBD8ps', wide: true, text: 'The last days of the giants, from the Book of Giants.' },
   demons: { title: 'The demons left on Earth', meta: '2.9K views', yt: '0pvTlvCMq7s', still: 1, text: 'Why were ten percent of the demons left on Earth?' },
