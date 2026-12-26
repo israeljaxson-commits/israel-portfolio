@@ -49,7 +49,7 @@ section{padding-top:clamp(4rem,8vw,8rem)}
 .pic video,.pic iframe{opacity:0;transition:opacity .25s;pointer-events:none}.tile.on video,.tile.on iframe{opacity:1}
 .pic iframe{position:absolute;left:0;width:100%;border:0}
 /* taller than the picture, so YouTube's title bar falls outside it */
-.pic .yt{top:-40%;height:180%}.pic .fb{top:0;height:100%}
+.pic .yt{top:-40%;height:180%}
 .tile:hover .pic img{opacity:.82}
 .cap{display:block;padding:.6rem .75rem 1.5rem 0;line-height:1.3}
 .cap b{display:block;font-weight:700}

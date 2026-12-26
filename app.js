@@ -79,9 +79,9 @@ document.querySelectorAll('.tile[data-film]').forEach((t) => {
   if (canHover) addPreview(t, f);
 });
 
-// Muted preview while the pointer rests on a clip. Instagram does not allow
-// autoplay in its embeds, so Instagram clips need a file in assets/previews
-// and "clip: true" on their line above.
+// Muted preview while the pointer rests on a clip. Instagram and Facebook
+// do not autoplay in embeds, so those clips need a file in assets/previews and
+// "clip: true" on their line above.
 function addPreview(t, f) {
   const pic = $('.pic', t);
   let timer, el;
@@ -94,19 +94,14 @@ function addPreview(t, f) {
       el.onplaying = show;
       pic.append(el);
       el.play().catch(() => {});
-    } else if (f.yt || f.fb) {
+    } else if (f.yt) {
       el = document.createElement('iframe');
       el.allow = 'autoplay; encrypted-media';
       el.tabIndex = -1;
-      el.className = f.yt ? 'yt' : 'fb';
-      if (f.yt) {
-        el.src = `https://www.youtube-nocookie.com/embed/${f.yt}?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&disablekb=1&fs=0&iv_load_policy=3&enablejsapi=1&start=${f.start ?? (f.wide ? 30 : 2)}&origin=${encodeURIComponent(location.origin)}`;
-        el.onload = () => el?.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: f.yt }), '*');
-        el.onplay = show;
-      } else {
-        el.src = 'https://www.facebook.com/plugins/video.php?autoplay=true&mute=true&show_text=false&width=300&height=533&href=' + encodeURIComponent(`https://www.facebook.com/reel/${f.fb}/`);
-        el.onload = () => setTimeout(() => el && show(), 1200);
-      }
+      el.className = 'yt';
+      el.src = `https://www.youtube-nocookie.com/embed/${f.yt}?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&disablekb=1&fs=0&iv_load_policy=3&enablejsapi=1&start=${f.start ?? (f.wide ? 30 : 2)}&origin=${encodeURIComponent(location.origin)}`;
+      el.onload = () => el?.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: f.yt }), '*');
+      el.onplay = show;
       pic.append(el);
     }
   };
