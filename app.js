@@ -68,18 +68,59 @@ const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const poster = (f) => f.yt ? `https://i.ytimg.com/vi/${f.yt}/maxres${f.still || 'default'}.jpg` : `assets/posters/${f.file}.jpg`;
 
+const canHover = matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches;
+
 // Fill every <button data-film="key"> with its poster and caption
 document.querySelectorAll('.tile[data-film]').forEach((t) => {
   const f = FILMS[t.dataset.film];
   t.type = 'button';
   t.innerHTML = `<span class="pic"><img src="${poster(f)}" alt="" loading="lazy" onerror="this.remove()">` +
-    (f.file && !f.ig && !f.fb ? `<video src="assets/web/${f.file}.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>` : '') +
     `</span><span class="cap"><b>${esc(f.title)}</b><span>${t.closest('.big') ? esc(f.text) + ' ' : ''}${esc(f.meta)}</span></span>`;
-  const v = $('video', t);
-  if (v && matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches) {
-    t.addEventListener('pointerenter', () => v.play().then(() => t.classList.add('on')).catch(() => {}));
-    t.addEventListener('pointerleave', () => { v.pause(); t.classList.remove('on'); });
-  }
+  if (canHover) addPreview(t, f);
+});
+
+// Muted preview while the pointer rests on a clip. Instagram does not allow
+// autoplay in its embeds, so Instagram clips need a file in assets/previews
+// and "clip: true" on their line above.
+function addPreview(t, f) {
+  const pic = $('.pic', t);
+  let timer, el;
+  const show = () => t.classList.add('on');
+  const stop = () => { clearTimeout(timer); t.classList.remove('on'); el?.remove(); el = null; };
+  const start = () => {
+    if (f.clip || (f.file && !f.ig && !f.fb)) {
+      el = document.createElement('video');
+      Object.assign(el, { src: f.clip ? `assets/previews/${f.file}.mp4` : `assets/web/${f.file}.mp4`, muted: true, loop: true, playsInline: true });
+      el.onplaying = show;
+      pic.append(el);
+      el.play().catch(() => {});
+    } else if (f.yt || f.fb) {
+      el = document.createElement('iframe');
+      el.allow = 'autoplay; encrypted-media';
+      el.tabIndex = -1;
+      el.className = f.yt ? 'yt' : 'fb';
+      if (f.yt) {
+        el.src = `https://www.youtube-nocookie.com/embed/${f.yt}?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&disablekb=1&fs=0&iv_load_policy=3&enablejsapi=1&start=${f.start ?? (f.wide ? 30 : 2)}&origin=${encodeURIComponent(location.origin)}`;
+        el.onload = () => el?.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: f.yt }), '*');
+        el.onplay = show;
+      } else {
+        el.src = 'https://www.facebook.com/plugins/video.php?autoplay=true&mute=true&show_text=false&width=300&height=533&href=' + encodeURIComponent(`https://www.facebook.com/reel/${f.fb}/`);
+        el.onload = () => setTimeout(() => el && show(), 1200);
+      }
+      pic.append(el);
+    }
+  };
+  t.addEventListener('pointerenter', () => { timer = setTimeout(start, 180); });
+  t.addEventListener('pointerleave', stop);
+  t.addEventListener('click', stop);
+}
+
+// YouTube tells us when a preview is really playing, so the poster stays until then
+addEventListener('message', (e) => {
+  if (!/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin)) return;
+  let d; try { d = JSON.parse(e.data); } catch { return; }
+  if (d.info?.playerState !== 1 && !(d.event === 'onStateChange' && d.info === 1)) return;
+  document.querySelectorAll('iframe.yt').forEach((i) => { if (i.contentWindow === e.source) i.onplay?.(); });
 });
 
 // Player
