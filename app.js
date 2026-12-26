@@ -1,13 +1,14 @@
 // ---------------------------------------------------------------
 // YOUR FILMS. Edit text here. "file" is the name in assets/web and
-// assets/posters. "yt" is a YouTube video ID.
+// assets/posters. "yt" is a YouTube video ID, and
+// "still" (1, 2 or 3) picks which frame of it is shown as the picture.
 // ---------------------------------------------------------------
 const FILMS = {
   reel: { title: 'Reel', meta: '29 seconds', file: 'reel', wide: true, text: 'Story films, fashion and action, written, generated, cut and graded by Israel Ekpenyong.' },
 
-  cord: { title: 'The car that hid its headlights', meta: 'YouTube Short, 17K views', yt: 'r5m8zcxaI2I', text: 'The 1936 Cord 810 and the engineering behind it. The most watched Short on The Rolling Chassis, my car history channel.' },
-  karlmann: { title: 'Karlmann King', meta: 'Car documentary, 9:00', yt: 'vBE7WhuJRdY', wide: true, text: 'A nine-minute look at one of the most extreme SUVs ever built, made for The Rolling Chassis.' },
-  porsche: { title: 'Porsche 917', meta: 'Car documentary, 5:54', yt: 'otTV06BcB3k', wide: true, text: 'Why drivers were afraid of the 917, and how Porsche got it past the rulebook. Made for The Rolling Chassis.' },
+  cord: { title: 'The car that hid its headlights', meta: 'YouTube Short, 17K views', yt: 'r5m8zcxaI2I', still: 1, text: 'The 1936 Cord 810 and the engineering behind it. The most watched Short on The Rolling Chassis, my car history channel.' },
+  karlmann: { title: 'Karlmann King', meta: 'Car documentary, 9:00', yt: 'vBE7WhuJRdY', still: 2, wide: true, text: 'A nine-minute look at one of the most extreme SUVs ever built, made for The Rolling Chassis.' },
+  porsche: { title: 'Porsche 917', meta: 'Car documentary, 5:54', yt: 'otTV06BcB3k', still: 1, wide: true, text: 'Why drivers were afraid of the 917, and how Porsche got it past the rulebook. Made for The Rolling Chassis.' },
 
   grwm: { title: 'The sunset dress', meta: 'Fashion, 0:20', file: 'grwm', spec: true, text: 'Get ready with me, from first brush stroke to finished look. Close-ups carry the fabric, the brooch and the heels, so the product stays in frame throughout.' },
   jet: { title: 'Golden hour arrival', meta: 'Luxury, 0:11', file: 'jet', spec: true, text: 'A gold dress, a private jet and low sun. The same character and wardrobe hold from the runway to the cabin.' },
@@ -30,16 +31,15 @@ const EMAIL = 'learsiando@gmail.com';
 const WHATSAPP = '37360241402';
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-const poster = (f) => f.yt ? `https://i.ytimg.com/vi/${f.yt}/maxresdefault.jpg` : `assets/posters/${f.file}.jpg`;
+const poster = (f) => f.yt ? `https://i.ytimg.com/vi/${f.yt}/maxres${f.still}.jpg` : `assets/posters/${f.file}.jpg`;
 
 // Fill every <button data-film="key"> with its poster and caption
 document.querySelectorAll('.tile[data-film]').forEach((t) => {
   const f = FILMS[t.dataset.film];
   t.type = 'button';
-  t.innerHTML = `<img src="${poster(f)}" alt="" loading="lazy" onerror="this.remove()">` +
+  t.innerHTML = `<span class="pic"><img src="${poster(f)}" alt="" loading="lazy" onerror="this.remove()">` +
     (f.file ? `<video src="assets/web/${f.file}.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>` : '') +
-    (f.spec ? '<span class="tag">Spec</span>' : '') +
-    `<span class="cap"><b>${esc(f.title)}</b><span>${esc(f.meta)}</span></span>`;
+    `</span><span class="cap"><b>${esc(f.title)}</b><span>${esc(f.meta)}${f.spec ? ', spec' : ''}</span></span>`;
   const v = $('video', t);
   if (v && matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches) {
     t.addEventListener('pointerenter', () => v.play().then(() => t.classList.add('on')).catch(() => {}));
@@ -58,7 +58,7 @@ document.addEventListener('click', (e) => {
     ? `<iframe src="https://www.youtube-nocookie.com/embed/${f.yt}?autoplay=1&rel=0&playsinline=1" title="${esc(f.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`
     : `<video src="assets/web/${f.file}.mp4" poster="${poster(f)}" controls autoplay playsinline></video>`;
   $('.info', dlg).innerHTML = `<h3 id="ptitle">${esc(f.title)}</h3><p>${esc(f.meta)}${f.spec ? '. Self-initiated spec work' : ''}</p><p>${esc(f.text)}</p>` +
-    (f.yt ? `<a class="btn" href="https://www.youtube.com/watch?v=${f.yt}" target="_blank" rel="noopener">Watch on YouTube</a>` : `<a class="btn gold" data-close href="${$('#contact') ? '' : 'index.html'}#contact">Start a project</a>`);
+    (f.yt ? `<a class="btn" href="https://www.youtube.com/watch?v=${f.yt}" target="_blank" rel="noopener">Watch on YouTube</a>` : `<a class="btn main" data-close href="${$('#contact') ? '' : 'index.html'}#contact">Start a project</a>`);
   dlg.showModal();
   document.body.style.overflow = 'hidden';
 });
