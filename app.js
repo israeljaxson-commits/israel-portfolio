@@ -68,6 +68,38 @@ const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const poster = (f) => f.yt ? `https://i.ytimg.com/vi/${f.yt}/maxres${f.still || 'default'}.jpg` : `assets/posters/${f.file}.jpg`;
 
+// Language. ?lang=ro or ?lang=en in the link wins, then the visitor's last
+// choice, then English. The Romanian text is in ro.js.
+const LANG = (() => {
+  const asked = new URLSearchParams(location.search).get('lang');
+  try {
+    if (asked === 'ro' || asked === 'en') localStorage.setItem('lang', asked);
+    return (asked || localStorage.getItem('lang')) === 'ro' ? 'ro' : 'en';
+  } catch { return asked === 'ro' ? 'ro' : 'en'; }
+})();
+const tr = (s) => {
+  if (LANG !== 'ro') return s;
+  if (Object.hasOwn(RO, s)) return RO[s];
+  // View counts: "30.8K views" becomes "30,8K vizualizări"
+  return s.replace(/([\d.]+K?) views$/, (_, n) => n.replace('.', ',') + ' vizualizări');
+};
+document.querySelectorAll('.lang a').forEach((a) => { if (a.lang === LANG) a.setAttribute('aria-current', 'true'); });
+if (LANG === 'ro') {
+  document.documentElement.lang = 'ro';
+  document.title = tr(document.title);
+  const desc = $('meta[name=description]');
+  desc.content = tr(desc.content);
+  const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (walk.nextNode()) {
+    const n = walk.currentNode, text = n.data.trim();
+    if (text && !n.parentElement.closest('script')) n.data = n.data.replace(text, () => tr(text));
+  }
+  document.querySelectorAll('body [aria-label], body [alt], body [placeholder]').forEach((el) => {
+    ['aria-label', 'alt', 'placeholder'].forEach((k) => { if (el.getAttribute(k)) el.setAttribute(k, tr(el.getAttribute(k))); });
+  });
+  Object.values(FILMS).forEach((f) => { f.title = tr(f.title); f.text = tr(f.text); f.meta = tr(f.meta); });
+}
+
 const canHover = matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches;
 
 // Fill every <button data-film="key"> with its poster and caption
@@ -132,7 +164,7 @@ document.addEventListener('click', (e) => {
     ? `<iframe src="https://www.youtube-nocookie.com/embed/${f.yt}?autoplay=1&rel=0&playsinline=1" title="${esc(f.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`
     : `<video src="assets/web/${f.file}.mp4" poster="${poster(f)}" controls autoplay playsinline></video>`;
   $('.info', dlg).innerHTML = `<h3 id="ptitle">${esc(f.title)}</h3><p>${esc(f.meta)}</p><p>${esc(f.text)}</p>` +
-    (link ? `<a class="btn" href="${link[1]}" target="_blank" rel="noopener">Open on ${link[0]}</a>` : `<a class="btn main" data-close href="#contact">Start a project</a>`);
+    (link ? `<a class="btn" href="${link[1]}" target="_blank" rel="noopener">${tr('Open on')} ${link[0]}</a>` : `<a class="btn main" data-close href="#contact">${tr('Start a project')}</a>`);
   dlg.showModal();
   document.body.style.overflow = 'hidden';
 });
@@ -156,8 +188,8 @@ const newTab = (a, href) => { a.href = href; a.target = '_blank'; a.rel = 'noope
 let message = '';
 function updateLinks() {
   const d = new FormData(form);
-  const name = d.get('name').trim(), msg = d.get('msg').trim(), subject = 'Project: ' + d.get('type');
-  message = `Hi Israel${name ? `, I'm ${name}` : ''}.\nI need: ${d.get('type')}${msg ? '\n\n' + msg : ''}`;
+  const name = d.get('name').trim(), msg = d.get('msg').trim(), need = $('#type').selectedOptions[0].textContent, subject = `${tr('Project')}: ${need}`;
+  message = `${tr('Hi Israel')}${name ? `${LANG === 'ro' ? '. ' : ', '}${tr("I'm")} ${name}` : ''}.\n${tr('I need')}: ${need}${msg ? '\n\n' + msg : ''}`;
   const mailto = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
   $('#send-wa').href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}`;
   $('#mail-app').href = mailto;
@@ -165,13 +197,13 @@ function updateLinks() {
 }
 form.addEventListener('input', updateLinks);
 form.addEventListener('submit', (e) => { e.preventDefault(); $('#send-wa').click(); });
-if (!onPhone) newTab($('#mail-link'), gmail('Project enquiry', ''));
+if (!onPhone) newTab($('#mail-link'), gmail(tr('Project enquiry'), ''));
 updateLinks();
 
 async function copy(button, text) {
   const label = button.textContent;
-  try { await navigator.clipboard.writeText(text); button.textContent = 'Copied'; }
-  catch { prompt('Copy this:', text); }
+  try { await navigator.clipboard.writeText(text); button.textContent = tr('Copied'); }
+  catch { prompt(tr('Copy this:'), text); }
   setTimeout(() => { button.textContent = label; }, 2500);
 }
 $('#copy').addEventListener('click', (e) => copy(e.target, EMAIL));

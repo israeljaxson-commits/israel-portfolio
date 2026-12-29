@@ -1,0 +1,173 @@
+// ---------------------------------------------------------------
+// ROMANIAN TEXT. Left: the English exactly as it appears in index.html or
+// app.js. Right: the Romanian. If you change the English there, change it
+// here too. Anything without a match stays in English.
+// ---------------------------------------------------------------
+const RO = {
+  // Page details
+  'Israel Ekpenyong | AI filmmaker': 'Israel Ekpenyong | Filme create cu AI',
+  'AI video ads, drama series and short films by Israel Ekpenyong of Izzy AI Studio. His series The Plus-One has over 330,000 views.': 'Reclame video, seriale și scurtmetraje create cu AI de Israel Ekpenyong, Izzy AI Studio. Serialul său, The Plus-One, are peste 330.000 de vizualizări.',
+
+  // Menu and opening screen
+  'Skip to the films': 'Sari la filme',
+  'Main': 'Meniu principal',
+  'Dramas': 'Seriale',
+  'Films': 'Filme',
+  'Ads': 'Reclame',
+  'Car Shorts': 'Shorts auto',
+  'Contact': 'Contact',
+  'I make films with AI.': 'Fac filme cu AI.',
+  'Dramas, short films and ads, from script to sound mix. My series The Plus-One has passed 330,000 views on Instagram.': 'Seriale, scurtmetraje și reclame, de la scenariu la mixajul de sunet. Serialul meu, The Plus-One, a depășit 330.000 de vizualizări pe Instagram.',
+  'Watch Crown of Ash': 'Vezi Crown of Ash',
+  'Start a project': 'Începe un proiect',
+
+  // The Plus-One
+  'A vertical mini-series about a wife, a husband and the woman he brought to dinner. Eight episodes with the same AI cast from first scene to last.': 'Un miniserial vertical despre o soție, un soț și femeia pe care el a adus-o la cină. Opt episoade cu aceeași distribuție AI, de la prima la ultima scenă.',
+  'Episode 4 alone has 108,000 views.': 'Doar episodul 4 are 108.000 de vizualizări.',
+  'Start with episode 1': 'Începe cu episodul 1',
+  'See it on Instagram': 'Vezi-l pe Instagram',
+  'The Plus-One, a vertical mini-series about a wife, a husband and the woman he brought to dinner.': 'The Plus-One, un miniserial vertical despre o soție, un soț și femeia pe care el a adus-o la cină.',
+  'Episode 1, The Lobster': 'Episodul 1, Homarul',
+  'Episode 2, The Emerald Necklace': 'Episodul 2, Colierul de smarald',
+  'Episode 3, The Takeover': 'Episodul 3, Preluarea',
+  'Episode 4, The Envelope': 'Episodul 4, Plicul',
+  'Episode 5, The Aftermath': 'Episodul 5, Urmările',
+  'Episode 6, Declined': 'Episodul 6, Respins',
+  'Episode 7, The Fall Guy': 'Episodul 7, Țapul ispășitor',
+  'Episode 8, The Alliance': 'Episodul 8, Alianța',
+
+  // Short films
+  'AI short films': 'Scurtmetraje AI',
+  'Original stories with a full cast, dialogue and score, made for my studio channel,': 'Povești originale cu distribuție completă, dialog și coloană sonoră, făcute pentru canalul studioului meu,',
+  'They came to harvest Earth. One desert warrior stands in the way.': 'Au venit să prade Pământul. Un singur războinic al deșertului le stă în cale.',
+  'A hidden civilization breaks its silence to stop an alien invasion.': 'O civilizație ascunsă rupe tăcerea ca să oprească o invazie extraterestră.',
+  'He thinks he is saving humanity. He is the weapon.': 'Crede că salvează omenirea. De fapt, el este arma.',
+  'She wakes up 40 years early, and someone is hunting her.': 'Se trezește cu 40 de ani prea devreme, iar cineva o vânează.',
+
+  // More dramas
+  'More vertical dramas': 'Alte drame verticale',
+  'Single episodes and short stories made for the phone, built to stop the scroll in the first line.': 'Episoade individuale și povești scurte făcute pentru telefon, gândite să te oprească din scroll de la prima replică.',
+  'The dinner table speech': 'Discursul de la cină',
+  'Who brings a whole speech to someone else\'s dinner table?': 'Cine vine cu un discurs întreg la masa altcuiva?',
+  'The wrong man': 'Omul nepotrivit',
+  'Her dirty cop pulled the trigger on the wrong man.': 'Polițistul ei corupt a apăsat pe trăgaci și a nimerit omul nepotrivit.',
+  'His mother\'s diamonds': 'Diamantele mamei lui',
+  'She wore his mother\'s diamonds while his daughter was locked in the dark.': 'Purta diamantele mamei lui, în timp ce fiica lui era încuiată în întuneric.',
+  'The Fall, part one': 'Căderea, partea întâi',
+  'An angel is cast out, and the first person to find him is a child.': 'Un înger este alungat, iar prima care îl găsește este o copilă.',
+  'The Fall, part two': 'Căderea, partea a doua',
+  'Hunted by giants, he shields the girl and finds out what he has left.': 'Vânat de uriași, o apără pe fată și descoperă ce putere i-a mai rămas.',
+  'Angel vs Satan': 'Îngerul contra Satanei',
+  'Two winged figures, one body between them, and a burning sword.': 'Două siluete înaripate, un trup între ele și o sabie în flăcări.',
+
+  // Ads
+  'AI ads': 'Reclame AI',
+  'No studio, no crew, no shoot. I made these on my own time to show what your product could look like.': 'Fără studio, fără echipă, fără filmări. Le-am făcut din proprie inițiativă, ca să arăt cum ar putea arăta produsul tău.',
+  'A luxury ad for a potato': 'Reclamă de lux pentru un cartof',
+  'A potato, a limousine and a red carpet. No photoshoot and no film crew.': 'Un cartof, o limuzină și un covor roșu. Fără ședință foto și fără echipă de filmare.',
+  'No studio, no model, no location': 'Fără studio, fără model, fără locație',
+  'Perfume, cars, food, beauty and fashion in one 18-second ad.': 'Parfumuri, mașini, mâncare, cosmetice și modă într-o singură reclamă de 18 secunde.',
+  'Specialist cleaning commercial': 'Reclamă pentru curățenie specializată',
+  'A high-end commercial for a small-business service, with no cameras and no studio.': 'O reclamă de top pentru serviciile unei firme mici, fără camere și fără studio.',
+  'The sunset dress': 'Rochia de la apus',
+  'Get ready with me, from first brush stroke to finished look.': 'Pregătește-te cu mine, de la prima tușă de machiaj la ținuta finală.',
+  'Golden hour arrival': 'Sosire la apus',
+  'A gold dress, a private jet and low sun, with the same character from runway to cabin.': 'O rochie aurie, un avion privat și soare la apus, cu același personaj de la pistă până în cabină.',
+  'City blazer': 'Sacou de oraș',
+  'A cream blazer across a city block, cut as a social post.': 'Un sacou crem pe străzile orașului, montat ca postare pentru social media.',
+
+  // Enochian Lore
+  'Angels, giants and lost scripture. Films and Shorts for my channel,': 'Îngeri, uriași și scripturi pierdute. Filme și Shorts pentru canalul meu,',
+  ', with 32,000 views since October.': ', cu 32.000 de vizualizări din octombrie.',
+  'The angel who begged a mortal': 'Îngerul care a implorat un muritor',
+  'Why did an angel beg a mortal to let go? The most watched Short on Enochian Lore.': 'De ce a implorat un înger un muritor să-i dea drumul? Cel mai vizionat Short de pe Enochian Lore.',
+  'Enoch, the Movie': 'Enoh, filmul',
+  'The prophet who saw heaven.': 'Profetul care a văzut cerul.',
+  'Watchers, the Movie': 'Veghetorii, filmul',
+  'The 200 fallen angels of Mount Hermon.': 'Cei 200 de îngeri căzuți de pe Muntele Hermon.',
+  'Methuselah': 'Matusalem',
+  'While he lived, the flood could not come.': 'Cât timp trăia el, potopul nu putea veni.',
+  'Nephilim, the Movie': 'Nefilim, filmul',
+  'The last days of the giants, from the Book of Giants.': 'Ultimele zile ale uriașilor, din Cartea Uriașilor.',
+  'The demons left on Earth': 'Demonii rămași pe Pământ',
+  'Why were ten percent of the demons left on Earth?': 'De ce au fost lăsați zece la sută dintre demoni pe Pământ?',
+  'The Watchers ask for mercy': 'Veghetorii cer îndurare',
+  'The Watchers asked Enoch to plead for them. Heaven said no.': 'Veghetorii l-au rugat pe Enoh să pledeze pentru ei. Cerul a refuzat.',
+  'Michael vs Satan': 'Mihail contra Satanei',
+  'The fight over the body of Moses.': 'Lupta pentru trupul lui Moise.',
+  'The secret of the 200': 'Secretul celor 200',
+  'The secret that got 200 angels chained.': 'Secretul pentru care 200 de îngeri au fost puși în lanțuri.',
+  'The angel you cannot lie to': 'Îngerul pe care nu-l poți minți',
+  'The angel who sees through every lie.': 'Îngerul care vede dincolo de orice minciună.',
+  'Who asked for Isaac?': 'Cine l-a cerut pe Isaac?',
+  'Who really told Abraham to sacrifice Isaac?': 'Cine i-a spus, de fapt, lui Avraam să-l sacrifice pe Isaac?',
+
+  // Car Shorts
+  'Strange cars and the stories behind them, from my channel,': 'Mașini ciudate și poveștile din spatele lor, de pe canalul meu,',
+  'The car that hid its headlights': 'Mașina care își ascundea farurile',
+  'The 1936 Cord 810 and the engineering behind it.': 'Cord 810 din 1936 și ingineria din spatele ei.',
+  'The jet fighter company car': 'Mașina făcută de o companie de avioane de luptă',
+  'Why a jet fighter company built one of the weirdest cars ever.': 'De ce o companie de avioane de luptă a construit una dintre cele mai ciudate mașini din istorie.',
+  'The engine that saved Mazda': 'Motorul care a salvat Mazda',
+  'The rotary engine that kept Mazda from bankruptcy.': 'Motorul rotativ care a scăpat Mazda de faliment.',
+  'Five minutes in the NSX': 'Cinci minute în NSX',
+  'He drove it for five minutes. Honda rebuilt it for eight months.': 'A condus-o cinci minute. Honda a refăcut-o timp de opt luni.',
+  'Banned after one race': 'Interzisă după o singură cursă',
+  'The F1 car that was banned after a single race.': 'Mașina de F1 interzisă după o singură cursă.',
+  'The six-wheeled F1 car': 'Mașina de F1 cu șase roți',
+  'The six-wheeled F1 car that actually won.': 'Mașina de F1 cu șase roți care chiar a câștigat.',
+
+  // Reel
+  'Drama, fashion and action, written, generated, cut and graded by Israel Ekpenyong.': 'Dramă, modă și acțiune: scenariu, generare, montaj și corecție de culoare de Israel Ekpenyong.',
+
+  // Services
+  'What you can hire me for': 'Ce pot face pentru tine',
+  'Tell me the story or the product and I\'ll reply with an approach and a quote. In a hurry?': 'Spune-mi povestea sau produsul și îți răspund cu o propunere și un preț. Te grăbești?',
+  'Watch the 29-second reel': 'Vezi reelul de 29 de secunde',
+  'AI video ad': 'Reclamă video cu AI',
+  'A finished ad or promo Reel for your product, without a studio, model or location. Vertical, widescreen or both.': 'O reclamă sau un Reel promoțional gata de publicat pentru produsul tău, fără studio, model sau locație. Vertical, panoramic sau ambele.',
+  'Ask about an ad': 'Întreabă despre o reclamă',
+  'Drama series or film': 'Serial sau film',
+  'From script to finished episodes, with a consistent cast, voices, score and sound.': 'De la scenariu la episoade finalizate, cu aceleași personaje și voci, coloană sonoră și sunet.',
+  'Ask about a series': 'Întreabă despre un serial',
+  'Shorts for your channel': 'Shorts pentru canalul tău',
+  'Researched, scripted, voiced and captioned vertical videos in one consistent look, ready to post.': 'Videoclipuri verticale cu documentare, scenariu, voce și subtitrări, într-un stil unitar, gata de postat.',
+  'Ask about Shorts': 'Întreabă despre Shorts',
+
+  // About
+  'Portrait of Israel Ekpenyong': 'Portretul lui Israel Ekpenyong',
+  'Hi, I\'m Israel.': 'Salut, sunt Israel.',
+  'I\'m an AI filmmaker and editor in Chișinău, Moldova, working remotely with anyone, anywhere.': 'Creez și montez filme cu AI în Chișinău, Moldova, și lucrez la distanță cu oricine, de oriunde.',
+  'Generative video fails when every shot looks like a screensaver. I treat AI clips as raw dailies: I cut on action, match grain and color, and build the emotion in the sound mix.': 'Un video generat cu AI nu funcționează când fiecare cadru arată ca un screensaver. Eu tratez clipurile AI ca pe un material brut de filmare: tai pe acțiune, potrivesc granulația și culoarea și construiesc emoția din mixajul de sunet.',
+  'I generate in Kling, Runway, Veo, Midjourney and Firefly, and finish in DaVinci Resolve.': 'Generez în Kling, Runway, Veo, Midjourney și Firefly și finalizez în DaVinci Resolve.',
+
+  // Contact
+  'Tell me about your film.': 'Povestește-mi despre filmul tău.',
+  'A few lines are enough. Your message opens in WhatsApp or email, ready to send.': 'Câteva rânduri sunt de ajuns. Mesajul se deschide în WhatsApp sau pe email, gata de trimis.',
+  'Copy email address': 'Copiază adresa de email',
+  'Your name': 'Numele tău',
+  'What do you need?': 'De ce ai nevoie?',
+  'Shorts for a channel': 'Shorts pentru un canal',
+  'Editing or post-production': 'Montaj sau postproducție',
+  'Something else': 'Altceva',
+  'About the project': 'Despre proiect',
+  'What it\'s for, where it will run, and when you need it': 'La ce folosește, unde va apărea și până când ai nevoie de el',
+  'Send on WhatsApp': 'Trimite pe WhatsApp',
+  'Send by email': 'Trimite pe email',
+  'Nothing opened?': 'Nu s-a deschis nimic?',
+  'Copy your message': 'Copiază mesajul',
+  'and send it to learsiando@gmail.com, or': 'și trimite-l la learsiando@gmail.com sau',
+  'use your mail app': 'folosește aplicația ta de email',
+  'Channels': 'Canale',
+  'Close': 'Închide',
+
+  // Written by app.js
+  'Open on': 'Deschide pe',
+  'Project': 'Proiect',
+  'Project enquiry': 'Întrebare despre un proiect',
+  'Hi Israel': 'Bună, Israel',
+  'I\'m': 'Sunt',
+  'I need': 'Am nevoie de',
+  'Copied': 'Copiat',
+  'Copy this:': 'Copiază textul:'
+};
