@@ -52,6 +52,7 @@ const FILMS = {
   six: { title: 'The six-wheeled F1 car', meta: '2K views', yt: 'puPlp9fvKTg', still: 2, text: 'The six-wheeled F1 car that actually won.' },
 
   // AI ads
+  rental: { title: 'The rental car', meta: '0:26', file: 'car-rental', text: 'Ten years abroad, the same old bag, and a rental car to take him home to his mother. In Romanian.' },
   potato: { title: 'A luxury ad for a potato', meta: '0:14', fb: '1897765028069759', file: 'potato', text: 'A potato, a limousine and a red carpet. No photoshoot and no film crew.' },
   noloc: { title: 'No studio, no model, no location', meta: '0:18', fb: '2740780919711014', file: 'no-location', text: 'Perfume, cars, food, beauty and fashion in one 18-second ad.' },
   cleaning: { title: 'Specialist cleaning commercial', meta: '0:10', fb: '1604055661777212', file: 'cleaning', text: 'A high-end commercial for a small-business service, with no cameras and no studio.' },

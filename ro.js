@@ -63,6 +63,8 @@ const RO = {
   // Ads
   'AI ads': 'Reclame AI',
   'No studio, no crew, no shoot. I made these on my own time to show what your product could look like.': 'Fără studio, fără echipă, fără filmări. Le-am făcut din proprie inițiativă, ca să arăt cum ar putea arăta produsul tău.',
+  'The rental car': 'Mașina închiriată',
+  'Ten years abroad, the same old bag, and a rental car to take him home to his mother. In Romanian.': 'Zece ani în străinătate, aceeași geantă veche și o mașină închiriată care îl duce acasă, la mama lui.',
   'A luxury ad for a potato': 'Reclamă de lux pentru un cartof',
   'A potato, a limousine and a red carpet. No photoshoot and no film crew.': 'Un cartof, o limuzină și un covor roșu. Fără ședință foto și fără echipă de filmare.',
   'No studio, no model, no location': 'Fără studio, fără model, fără locație',
