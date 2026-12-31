@@ -18,8 +18,17 @@ const RO = {
   'Contact': 'Contact',
   'I make films with AI.': 'Fac filme cu AI.',
   'Dramas, short films and ads, from script to sound mix. My series The Plus-One has passed 330,000 views on Instagram.': 'Seriale, scurtmetraje și reclame, de la scenariu la mixajul de sunet. Serialul meu, The Plus-One, a depășit 330.000 de vizualizări pe Instagram.',
+  'Made with Kling, Runway, Veo, Midjourney, Firefly, DaVinci Resolve and CapCut.': 'Create cu Kling, Runway, Veo, Midjourney, Firefly, DaVinci Resolve și CapCut.',
   'Watch Crown of Ash': 'Vezi Crown of Ash',
   'Start a project': 'Începe un proiect',
+
+  // Tools
+  'Tools': 'Instrumente',
+  'Tools I use': 'Instrumentele mele',
+  'These are my main ones. I have worked with many more.': 'Acestea sunt cele principale. Am lucrat cu multe altele.',
+  'Images': 'Imagini',
+  'Video': 'Video',
+  'Edit, color and sound': 'Montaj, culoare și sunet',
 
   // The Plus-One
   'A vertical mini-series about a wife, a husband and the woman he brought to dinner. Eight episodes with the same AI cast from first scene to last.': 'Un miniserial vertical despre o soție, un soț și femeia pe care el a adus-o la cină. Opt episoade cu aceeași distribuție AI, de la prima la ultima scenă.',

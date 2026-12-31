@@ -82,6 +82,7 @@ section{padding-top:clamp(4rem,8vw,8rem)}
 .offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem clamp(1.5rem,3vw,3rem);padding-inline:var(--gut)}
 .offers>div{padding-top:1rem;border-top:1px solid var(--line)}
 .offers p{margin-top:.75rem;color:var(--soft)}
+.tools p{color:var(--ink);font-size:1.375rem;line-height:1.35}
 .offers a{display:inline-block;margin-top:.75rem;padding-block:.35rem}
 
 .about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:2rem clamp(2rem,6vw,7rem);align-items:center;padding-right:var(--gut)}
@@ -130,7 +131,7 @@ dialog :focus-visible{outline-offset:-3px}
  .wall .tile{flex:0 0 clamp(160px,44vw,230px);scroll-snap-align:start}
 }
 /* Not enough room for the whole menu next to the language switch */
-@media(max-width:880px){.top nav a:not(:last-child):not(.keep){display:none}}
+@media(max-width:1000px){.top nav a:not(:last-child):not(.keep){display:none}}
 @media(max-width:359px){.top nav .keep{display:none}}
 @media(max-width:640px){
  body{font-size:1.125rem}
