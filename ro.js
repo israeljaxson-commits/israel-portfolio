@@ -18,7 +18,7 @@ const RO = {
   'Contact': 'Contact',
   'I make films with AI.': 'Fac filme cu AI.',
   'Dramas, short films and ads, from script to sound mix. My series The Plus-One has passed 330,000 views on Instagram.': 'Seriale, scurtmetraje și reclame, de la scenariu la mixajul de sunet. Serialul meu, The Plus-One, a depășit 330.000 de vizualizări pe Instagram.',
-  'Made with Kling, Runway, Veo, Midjourney, Firefly, DaVinci Resolve and CapCut.': 'Create cu Kling, Runway, Veo, Midjourney, Firefly, DaVinci Resolve și CapCut.',
+  'Made with Kling, Seedance, Runway, Veo, Midjourney, Flux, DaVinci Resolve and CapCut.': 'Create cu Kling, Seedance, Runway, Veo, Midjourney, Flux, DaVinci Resolve și CapCut.',
   'Watch Crown of Ash': 'Vezi Crown of Ash',
   'Start a project': 'Începe un proiect',
 
